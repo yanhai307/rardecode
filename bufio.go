@@ -183,7 +183,8 @@ func (br *bufVolumeReader) findSig() (int, error) {
 		}
 		n := bytes.IndexByte(br.buf[br.i:br.n], sigPrefix[0])
 		if n < 0 {
-			br.off += int64(n)
+			br.i++
+			br.off++
 			continue
 		}
 		br.i += n
